@@ -20,4 +20,6 @@ jobs:
           llvm-version: '23'
           toolchain: nightly-2026-11-14
           components: rust-src
+      - name: Install the Clang runtime used by the debug linker
+        run: sudo apt-get install -y --no-install-recommends libclang-rt-23-dev
       - run: bun bd --asan=off --debugInfo=none --rustIncremental=off test test/js/bun/ffi/ffi-error-messages.test.ts
